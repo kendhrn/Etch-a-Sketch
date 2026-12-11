@@ -30,6 +30,11 @@ function resizeGrid(){
             alert("Out of range! Please choose a number between 1-100.");
             continue;
         }
+        //Clear the old grid
+        container.replaceChildren();
+        //Build the new grid
+        createGrid(sideLength);
+        break;
     }
 }
 
@@ -38,6 +43,7 @@ function createGrid(sideLength){
     for(let count=1; count<=(sideLength*sideLength); count++ ){
         const square= document.createElement("div");
         square.classList.add("square");
+        square.style.width= `${100/sideLength}%`; //Adaptive width
         container.appendChild(square);
         //coloring the square
         square.addEventListener("mouseenter",colorSquare);
