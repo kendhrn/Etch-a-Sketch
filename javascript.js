@@ -1,7 +1,9 @@
 const container= document.querySelector("#container");
 const resizeBtn= document.querySelector("#resize");
 const clearBtn= document.querySelector("#clear");
+const colorBtn= document.querySelector("#colorPicker");
 let currentLength=16;
+let currentColor="#000000";
 
 //function to resize grid
 function resizeGrid(){
@@ -61,17 +63,25 @@ function clearGrid(){
     createGrid(currentLength);
 }
 
+//function to change pen color
+function changeColor(){
+    currentColor = colorBtn.value;
+}
+
 //function to color the squares in the grid
 function colorSquare(event){
     //event.target is the square the mouse just entered
     //We color it by changing the square background color
-    event.target.style.backgroundColor = "black";
+    event.target.style.backgroundColor = currentColor;
 }
 
 createGrid(currentLength);
-// listener for the resize button
+
 resizeBtn.addEventListener("click",resizeGrid);
 clearBtn.addEventListener("click",clearGrid);
+colorBtn.addEventListener("input",changeColor);
+
+
 
 
 

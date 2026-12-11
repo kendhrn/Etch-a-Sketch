@@ -32,6 +32,7 @@ h1{
     gap: 6px;
 }
 
+#colorPicker,
 button{
     width: 98px;
     height: 40px;
@@ -45,6 +46,21 @@ button{
     transition: background-color 0.2s;
 }
 
+#colorPicker:hover,
 button:hover{
     background-color: gold;
+}
+
+#colorPicker::-webkit-color-swatch-wrapper {
+    padding: 4px;
+}
+
+#colorPicker::-webkit-color-swatch {
+    border: none;
+    border-radius: 7px;
+}
+
+#colorPicker::-moz-color-swatch {
+    border: none;
+    border-radius: 7px;
 }
