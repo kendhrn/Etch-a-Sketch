@@ -1,4 +1,37 @@
 const container= document.querySelector("#container");
+const resizeBtn= document.querySelector("#resize");
+
+//function to resize grid
+function resizeGrid(){
+    while(true){
+        const userInput= prompt("Please enter the number of squares per side for the new grid");
+        // 1. Stop if the user clicks "Cancel"
+        if(userInput===null){
+            break;
+        }
+        // 2. Reject empty spaces 
+        if(userInput.trim()===""){
+            alert("Input cannot be empty. Try Again.");
+            continue;
+        }
+        // 3. Convert to number and Reject if its text
+        const sideLength = Number(userInput);
+        if(Number.isNaN(sideLength)){
+            alert("Please enter numbers only.");
+            continue;
+        }
+        // 4. Reject decimal number
+        if(!Number.isInteger(sideLength)){
+            alert("Input must be a whole integer.");
+            continue;
+        }
+        // 5. Reject if it is outside the range of 1-100
+        if((sideLength<1)||(sideLength>100)){
+            alert("Out of range! Please choose a number between 1-100.");
+            continue;
+        }
+    }
+}
 
 //function to create the grid
 function createGrid(sideLength){
@@ -20,6 +53,8 @@ function colorSquare(event){
 }
 
 createGrid(16);
+// listener for the resize button
+resizeBtn.addEventListener("click",resizeGrid);
 
 
 
