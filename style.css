@@ -1,14 +1,19 @@
+body{
+    display: flex;
+    justify-content: center;
+}
+
 #container{
-    width: 960px;
+    width: 85vh;
     display: flex;
     flex-wrap: wrap;
 }
 
 .square{
-    width: 60px;
-    height: 60px;
+    width: 6.25%;
+    aspect-ratio: 1;
     box-sizing: border-box;
-    border: 1px;
+    border: 1px; 
     border-color: black;
-    border-style:dashed;
+    border-style: dashed;
 }
