@@ -1,5 +1,7 @@
 const container= document.querySelector("#container");
 const resizeBtn= document.querySelector("#resize");
+const clearBtn= document.querySelector("#clear");
+let currentLength=16;
 
 //function to resize grid
 function resizeGrid(){
@@ -30,10 +32,12 @@ function resizeGrid(){
             alert("Out of range! Please choose a number between 1-100.");
             continue;
         }
-        //Clear the old grid
+        currentLength=sideLength;
+        /*Clear the old grid
         container.replaceChildren();
-        //Build the new grid
-        createGrid(sideLength);
+        Build the new grid
+        createGrid(sideLength);*/
+        clearGrid(); //simplify
         break;
     }
 }
@@ -51,6 +55,12 @@ function createGrid(sideLength){
     }
 }
 
+//function to clear grid
+function clearGrid(){
+    container.replaceChildren();
+    createGrid(currentLength);
+}
+
 //function to color the squares in the grid
 function colorSquare(event){
     //event.target is the square the mouse just entered
@@ -58,9 +68,10 @@ function colorSquare(event){
     event.target.style.backgroundColor = "black";
 }
 
-createGrid(16);
+createGrid(currentLength);
 // listener for the resize button
 resizeBtn.addEventListener("click",resizeGrid);
+clearBtn.addEventListener("click",clearGrid);
 
 
 
