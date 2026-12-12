@@ -3,22 +3,29 @@ A browser-based drawing application inspired by the classic Etch A Sketch toy, b
 
 Create pixelated artwork by hovering your mouse over a grid of squares, leaving a trail of colors like a digital sketchpad.
 
-## Features
-- **16x16 Grid:** Generate a 16x16 grid of square divs using JavaScript.
-- **Interactive Drawing:** Hover over grid squares to change their color and create pixelated artwork.
-- **Custom Grid Size:** Generate a new grid based on user input.
-- **Grid Reset:** Remove the existing grid before generating a new one.
-- **Maximum Grid Size:** Limit user input to 100 squares per side.
-- **Fixed Canvas Size:** Maintain the same overall grid dimensions when changing grid size.
+## How to Use
+- **Draw:** Move your mouse over the grid to color the squares.
+- **Resize:** Click **Resize** and enter the number of squares per side (1–100) to get a new, empty grid.
+- **Pen Color:** Click the color swatch to choose any drawing color.
+- **Randomize:** Click **Randomize** to draw with a new random color on every square. Choosing a pen color turns it off.
+- **Darkening:** Click **Darkening** to shade squares gradually, getting 10% darker with each pass.
+- **Clear:** Click **Clear** to erase your drawing and keep the current grid size.
 
-## Extra Credit
-- **Random Colors:** Randomize RGB values when interacting with squares.
-- **Progressive Darkening:** Darken squares by 10% with each interaction.
+## Features
+- **Dynamic Grid:** The grid is generated with JavaScript and laid out with Flexbox (16x16 by default).
+- **Interactive Drawing:** Hover over squares to color them and create pixelated artwork.
+- **Custom Grid Size:** Generate a new grid with up to 100 squares per side.
+- **Input Validation:** Empty input, text, decimals, and numbers outside 1–100 are rejected with a helpful message.
+- **Fixed Canvas Size:** The grid always fills the same space, whatever the number of squares.
+- **Responsive Canvas:** The grid scales with the height of the browser window.
+- **Pen Color Picker:** Choose any color to draw with.
+- **Clear Button:** Reset the drawing without changing the grid size.
+- **Random Colors:** Randomize RGB values with each interaction.
+- **Progressive Darkening:** Darken squares by 10% with each interaction, reaching full color in ten passes.
 
 ## Built With
 - HTML5
 - CSS3
 - JavaScript (Vanilla JS)
 - Flexbox
-
 
