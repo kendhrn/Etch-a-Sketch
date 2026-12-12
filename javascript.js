@@ -3,10 +3,12 @@ const resizeBtn= document.querySelector("#resize");
 const clearBtn= document.querySelector("#clear");
 const colorBtn= document.querySelector("#colorPicker");
 const randomizeBtn= document.querySelector("#randomColor");
+const darkeningBtn= document.querySelector("#darkeningMode");
 
 let currentLength=16;
 let currentColor="#000000";
 let randomizeOn= false;
+let darkeningOn= false;
 
 //function to resize grid
 function resizeGrid(){
@@ -68,9 +70,18 @@ function clearGrid(){
 
 //function to color the squares in the grid
 function colorSquare(event){
+    const square= event.target;
     //event.target is the square the mouse just entered
     //We color it by changing the square background color
-    event.target.style.backgroundColor = randomizeOn ? getRandomColor() : currentColor;
+    square.style.backgroundColor = randomizeOn ? getRandomColor() : currentColor;
+    //Set opacity
+    if(darkeningOn){
+        const currentOpacity = Number(square.style.opacity);
+        const newOpacity = Math.min(currentOpacity + 0.1, 1);
+        square.style.opacity = newOpacity;
+    }else{
+        square.style.opacity = 1;
+    }
 }
 
 //function to change pen color
@@ -95,6 +106,11 @@ function getRandomColor(){
     return `rgb(${red}, ${green}, ${blue})`;
 }
 
+//function to toggle darkening mode
+function toggleDarkening(){
+    darkeningOn = !darkeningOn;
+    darkeningBtn.classList.toggle("active");
+}
 
 createGrid(currentLength);
 
@@ -102,7 +118,7 @@ resizeBtn.addEventListener("click",resizeGrid);
 clearBtn.addEventListener("click",clearGrid);
 colorBtn.addEventListener("input",changeColor);
 randomizeBtn.addEventListener("click",toggleRandomize);
-
+darkeningBtn.addEventListener("click",toggleDarkening);
 
 
 
