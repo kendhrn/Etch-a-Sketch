@@ -1,6 +1,5 @@
 # Etch-a-Sketch
 A browser-based drawing application inspired by the classic Etch A Sketch toy, built with HTML, CSS, and JavaScript.
-**Live Demo:** https://kendhrn.github.io/Etch-a-Sketch/
 
 Create pixelated artwork by hovering your mouse over a grid of squares, leaving a trail of colors like a digital sketchpad.
 
