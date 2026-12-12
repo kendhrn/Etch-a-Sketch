@@ -3,6 +3,10 @@ A browser-based drawing application inspired by the classic Etch A Sketch toy, b
 
 Create pixelated artwork by hovering your mouse over a grid of squares, leaving a trail of colors like a digital sketchpad.
 
+**Live Demo:** [kendhrn.github.io/Etch-a-Sketch](https://kendhrn.github.io/Etch-a-Sketch/)
+
+![Etch-a-Sketch screenshot: a heart drawn in random colors on a 16x16 grid](screenshot.png)
+
 ## How to Use
 - **Draw:** Move your mouse over the grid to color the squares.
 - **Resize:** Click **Resize** and enter the number of squares per side (1–100) to get a new, empty grid.
