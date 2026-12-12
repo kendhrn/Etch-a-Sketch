@@ -51,6 +51,11 @@ button:hover{
     background-color: gold;
 }
 
+.active{
+    background-color: gold;
+    color: white;
+}
+
 #colorPicker::-webkit-color-swatch-wrapper {
     padding: 4px;
 }

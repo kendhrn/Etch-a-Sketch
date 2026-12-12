@@ -2,8 +2,11 @@ const container= document.querySelector("#container");
 const resizeBtn= document.querySelector("#resize");
 const clearBtn= document.querySelector("#clear");
 const colorBtn= document.querySelector("#colorPicker");
+const randomizeBtn= document.querySelector("#randomColor");
+
 let currentLength=16;
 let currentColor="#000000";
+let randomizeOn= false;
 
 //function to resize grid
 function resizeGrid(){
@@ -63,23 +66,42 @@ function clearGrid(){
     createGrid(currentLength);
 }
 
-//function to change pen color
-function changeColor(){
-    currentColor = colorBtn.value;
-}
-
 //function to color the squares in the grid
 function colorSquare(event){
     //event.target is the square the mouse just entered
     //We color it by changing the square background color
-    event.target.style.backgroundColor = currentColor;
+    event.target.style.backgroundColor = randomizeOn ? getRandomColor() : currentColor;
 }
+
+//function to change pen color
+function changeColor(){
+    currentColor = colorBtn.value;
+    // turning off randomize color when we choose color
+    randomizeOn = false;
+    randomizeBtn.classList.remove("active");
+}
+
+//function to toggle Random Color mode
+function toggleRandomize(){
+    randomizeOn= !randomizeOn;
+    randomizeBtn.classList.toggle("active");
+}
+
+//function to get random color
+function getRandomColor(){
+    const red = Math.floor(Math.random()*256);
+    const green = Math.floor(Math.random()*256);
+    const blue = Math.floor(Math.random()*256);
+    return `rgb(${red}, ${green}, ${blue})`;
+}
+
 
 createGrid(currentLength);
 
 resizeBtn.addEventListener("click",resizeGrid);
 clearBtn.addEventListener("click",clearGrid);
 colorBtn.addEventListener("input",changeColor);
+randomizeBtn.addEventListener("click",toggleRandomize);
 
 
 
